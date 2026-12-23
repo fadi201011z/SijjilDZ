@@ -3,7 +3,7 @@
  * Cookies (HttpOnly) carry the session — no tokens are ever stored in JS.
  */
 
-const API_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://sijjildz.onrender.com';
 
 export class ApiError extends Error {
   readonly status: number;
