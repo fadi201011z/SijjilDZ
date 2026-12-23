@@ -26,7 +26,7 @@ export function cookieOptions(secure: boolean, maxAgeMs: number, path: string) {
   return {
     httpOnly: true,
     secure,
-    sameSite: 'strict' as const,
+    sameSite: secure ? ('none' as const) : ('lax' as const),
     path,
     maxAge: Math.floor(maxAgeMs / 1000),
   };
