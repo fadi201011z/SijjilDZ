@@ -127,23 +127,6 @@ function ComplaintIllustration() {
 
 export function Home() {
   const { t, dir } = useLanguage();
-  const _actions = [
-    {
-      label: t('newComplaint'),
-      to: routes.newComplaint,
-      icon: <Pencil size={22} strokeWidth={1.8} />,
-    },
-    {
-      label: t('trackComplaint'),
-      to: routes.trackComplaint,
-      icon: <Search size={22} strokeWidth={1.8} />,
-    },
-    {
-      label: t('generalInfo'),
-      to: routes.generalInformation,
-      icon: <Info size={22} strokeWidth={1.8} />,
-    },
-  ] as const;
 
   return (
     <div className="min-h-svh bg-[#EAF3FC] text-[#063B80]">
