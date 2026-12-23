@@ -4,6 +4,7 @@ import type { Db } from '../db/client.js';
 import { Errors } from '../lib/errors.js';
 import { submitComplaintSchema, complaintTrackingSchema } from '../lib/validation.js';
 import { submitComplaint, getComplaintById, listComplaints, updateComplaintStatus } from '../services/complaintService.js';
+import { sendComplaintSms } from '../services/smsService.js';
 import { contextOf, requireAuth } from '../plugins/auth.js';
 
 const idempotencyKeySchema = z.string().min(1).max(128).optional();
@@ -26,6 +27,9 @@ export function registerComplaintRoutes(app: FastifyInstance, db: Db) {
         ? idempotencyKeySchema.parse(rawIdem)
         : crypto.randomUUID();
     const created = await submitComplaint(db, input, idempotencyKey, contextOf(request));
+    if (input.phone) {
+      void sendComplaintSms(input.phone, created.id);
+    }
     return reply.status(201).send({
       referenceId: created.id,
       status: created.status,
