@@ -120,8 +120,13 @@ export function createDb(config: AppConfig): Db {
     );
   }
 
-  const dataDir = resolve(process.cwd(), config.PGLITE_DATA_DIR);
-  mkdirSync(dirname(dataDir), { recursive: true });
+  let dataDir = resolve(process.cwd(), config.PGLITE_DATA_DIR);
+  try {
+    mkdirSync(dirname(dataDir), { recursive: true });
+  } catch {
+    dataDir = '/tmp/pglite';
+    mkdirSync(dataDir, { recursive: true });
+  }
   return new PgliteDb(new PGlite(dataDir));
 }
 
