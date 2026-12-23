@@ -1,12 +1,10 @@
 ﻿
 import {
-  ArrowLeft,
   ScanLine,
   ShieldCheck,
   Headset,
   Building2,
   ChevronLeft,
-  FlaskConical,
   Sparkles,
 } from 'lucide-react';
 
@@ -18,16 +16,11 @@ import { routes } from '../../constants/routes';
 
 export function QRWelcomePage() {
   const navigate = useNavigate();
-  const { resetFlow, setQrCode } = useComplaintFlow();
+  const { resetFlow } = useComplaintFlow();
 
   const handleStart = () => {
     resetFlow();
     navigate(routes.newComplaintScan);
-  };
-
-  const handleSkip = () => {
-    setQrCode('TEST-SKIP-QR');
-    navigate(routes.newComplaintForm);
   };
 
   return (
