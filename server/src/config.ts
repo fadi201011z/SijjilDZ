@@ -45,6 +45,7 @@ export function allowedOrigins(config: AppConfig): string[] {
       'http://localhost:5174',
       'http://192.168.1.6:5173',
       'http://192.168.1.7:5173',
+      'https://sijjil-dz.vercel.app',
       'https://bf322512262747.app.lhr.life',
       'tauri://localhost',
       'http://tauri.localhost',

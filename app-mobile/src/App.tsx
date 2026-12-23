@@ -14,7 +14,7 @@ import {
 import { WebView } from 'react-native-webview';
 
 // رابط واجهة الموقع الأصلية (استبدله برابط الإنتاج عند النشر)
-const WEB_APP_URL = 'http://192.168.1.7:5173';
+const WEB_APP_URL = 'https://sijjil-dz.vercel.app';
 
 export default function App() {
   const webViewRef = useRef<WebView>(null);
