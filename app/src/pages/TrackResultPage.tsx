@@ -3,9 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Home,
-  LoaderCircle,
   AlertCircle,
-  RefreshCw,
   ShieldCheck,
   Search,
   ArrowLeft,
@@ -34,7 +32,7 @@ export function TrackResultPage() {
   const [complaint, setComplaint] = useState<ComplaintRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+  const [_refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     let mounted = true;

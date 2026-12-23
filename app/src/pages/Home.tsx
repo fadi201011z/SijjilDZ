@@ -127,7 +127,7 @@ function ComplaintIllustration() {
 
 export function Home() {
   const { t, dir } = useLanguage();
-  const actions = [
+  const _actions = [
     {
       label: t('newComplaint'),
       to: routes.newComplaint,

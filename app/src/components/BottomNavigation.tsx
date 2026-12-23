@@ -177,7 +177,7 @@ function NavItem({
 }
 
 
-function HomeNavItem({ label }: { label: string }) {
+function HomeNavItem({ label: _label }: { label: string }) {
   return (
     <NavLink
       to={routes.home}
