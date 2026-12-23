@@ -74,12 +74,6 @@ export function QRScanPage() {
     navigate(routes.newComplaint);
   };
 
-  const handleSkip = async () => {
-    await stop();
-    setQrCode('TEST-SKIP-QR');
-    navigate(routes.newComplaintForm, { replace: true });
-  };
-
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = manualCode.trim();
