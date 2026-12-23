@@ -32,7 +32,7 @@ export const employeeRoleSchema = z.enum(['intake_officer', 'complaint_reviewer'
 export const createEmployeeSchema = z.object({
   fullName: trimmed(3, 120),
   email: z.string().trim().toLowerCase().email().max(254),
-  password: z.string().min(9).max(128),
+  password: z.string().min(6).max(128),
   role: employeeRoleSchema,
   active: z.boolean().optional().default(true),
 }).strict();
@@ -40,7 +40,7 @@ export const createEmployeeSchema = z.object({
 export const updateEmployeeSchema = z.object({
   fullName: trimmed(3, 120).optional(),
   email: z.string().trim().toLowerCase().email().max(254).optional(),
-  password: z.string().min(9).max(128).optional(),
+  password: z.string().min(6).max(128).optional(),
   role: employeeRoleSchema.optional(),
   active: z.boolean().optional(),
 }).strict();
