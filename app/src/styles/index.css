@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Bold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --color-primary: #0756ad;
+  --color-primary-dark: #063b80;
+  --color-secondary: #1674cc;
+  --color-light: #dceeff;
+  --color-bg: #f0f7ff;
+  --color-white: #ffffff;
+  --color-text: #063b80;
+  --color-text-muted: #3973a8;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Tajawal", system-ui, sans-serif;
+  background: #e9f2fb;
+  color: #063b80;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #e9f2fb;
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+/* Prevent iOS input zoom and improve tap behavior */
+input, select, textarea {
+  font-size: 16px;
+}
+
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+/* QR scanner (html5-qrcode) tweaks */
+#qr-reader-region {
+  border: none !important;
+}
+#qr-reader-region video {
+  object-fit: cover !important;
+}
+
+@keyframes scan-line-move {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220px);
+    opacity: 0.2;
+  }
+}
+
+.scan-line {
+  animation: scan-line-move 2.2s ease-in-out infinite;
+}
+
+/* Tab page slide transition */
+@keyframes tab-slide-in-right {
+  from {
+    opacity: 0.35;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes tab-slide-in-left {
+  from {
+    opacity: 0.35;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-slide-in {
+  animation: tab-slide-in-right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.page-slide-in[data-dir="left"] {
+  animation-name: tab-slide-in-left;
+}
+
+/* New complaint notification entrance */
+@keyframes complaint-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.complaint-notification-in {
+  animation: complaint-notification-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}

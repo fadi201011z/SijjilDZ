@@ -1,0 +1,15 @@
+[package]
+name = "sajjalek-desktop"
+version = "1.0.0"
+description = "سجلك - بوابة الإدارة"
+authors = ["Sijillak Team"]
+edition = "2021"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[profile.release]
+strip = true
