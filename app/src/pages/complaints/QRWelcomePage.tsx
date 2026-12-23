@@ -311,20 +311,6 @@ export function QRWelcomePage() {
             </button>
 
             {/* Secondary button */}
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="flex min-h-[35px] w-full items-center justify-center gap-2 rounded-xl px-3 text-[10px] font-bold text-slate-400 transition-all duration-300 hover:bg-white hover:text-[#0868BD] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
-            >
-              <FlaskConical size={13} className="shrink-0" />
-
-              <span>
-                تخطي المسح (وضع تجريبي)
-              </span>
-
-              <ArrowLeft size={12} className="shrink-0" />
-            </button>
-
           </section>
 
           {/* Footer */}

@@ -182,14 +182,6 @@ export function QRScanPage() {
                 </button>
               )}
             </div>
-
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="mx-auto mt-4 block rounded-full px-5 py-2 text-[14px] font-semibold text-[#3973A8] underline decoration-[#A9C5E2] underline-offset-4 transition hover:text-[#0756AD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1674CC]"
-            >
-              تخطي المسح والمتابعة (للتجربة)
-            </button>
           </div>
 
           <div className="mt-5 space-y-3">
