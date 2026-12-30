@@ -41,7 +41,7 @@ function NoPermissionGate({
 
   useEffect(() => {
     if (!user?.isSystemAdmin && secondsLeft === 0) {
-      navigate(routes.adminDashboard, { replace: true });
+      navigate(routes.adminComplaints, { replace: true });
     }
   }, [user?.isSystemAdmin, secondsLeft, navigate]);
 
@@ -77,7 +77,7 @@ function NoPermissionGate({
 
           <button
             type="button"
-            onClick={() => navigate(routes.adminDashboard, { replace: true })}
+            onClick={() => navigate(routes.adminComplaints, { replace: true })}
             className="inline-flex h-11 items-center gap-2 rounded-[12px] bg-[#0756AD] px-6 text-[13px] font-extrabold text-white shadow-[0_8px_18px_rgba(7,86,173,0.2)] transition hover:bg-[#063B80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1674CC]"
           >
             <Home size={17} />

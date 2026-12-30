@@ -1,16 +1,17 @@
-import { LayoutDashboard, ClipboardList, Home, Search, Settings } from 'lucide-react';
+﻿import { ClipboardList, LayoutDashboard, Settings } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { routes } from './routes';
 
-export const ADMIN_NAV_ITEMS: Array<{
+export type AdminNavItem = {
   to: string;
   label: string;
   icon: LucideIcon;
   end?: boolean;
-}> = [
-  { to: routes.adminDashboard, label: 'الرئيسية', icon: Home },
+};
+
+export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { to: routes.adminComplaints, label: 'قائمة الشكاوى', icon: ClipboardList, end: false },
-  { to: routes.adminComplaintDetails, label: 'تفاصيل الشكاوى', icon: Search },
   { to: routes.adminReports, label: 'التقارير', icon: LayoutDashboard },
   { to: routes.adminSettings, label: 'الإعدادات', icon: Settings },
 ];
+

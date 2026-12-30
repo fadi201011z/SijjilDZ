@@ -94,7 +94,7 @@ export function LoginForm() {
       signIn(user);
 
       redirectTimer.current = setTimeout(() => {
-        navigate(routes.adminDashboard);
+        navigate(routes.adminComplaints);
       }, 850);
 
     } catch (err) {

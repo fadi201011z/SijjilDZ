@@ -8,7 +8,7 @@
   --app-font: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
   --brand-navy: #062b5b;
   --brand-blue: #0b5cad;
-  --surface: #f3f7fc;
+  --surface: #EDF3F9;
   --text: #0b2447;
 }
 
@@ -41,4 +41,292 @@ textarea {
 ::selection {
   background: #d8eaff;
   color: #062b5b;
+}
+
+.admin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 92, 173, 0.28) transparent;
+}
+
+.admin-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.admin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(11, 92, 173, 0.24);
+}
+
+.admin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 92, 173, 0.42);
+}
+
+/* Living glass effects on the unified admin chrome */
+@keyframes chrome-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-18px, 12px, 0); }
+}
+
+@keyframes chrome-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(22px, -14px, 0); }
+}
+
+@keyframes chrome-sheen {
+  0%, 100% { transform: translate3d(-24px, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(34px, 0, 0); opacity: 0.72; }
+}
+
+/* Gentle contour breathing (used together with flow via multiple animations) */
+@keyframes chrome-ripple {
+  0%, 100% { opacity: var(--base-op, 0.16); }
+  50% { opacity: calc(var(--base-op, 0.16) * 1.75); }
+}
+
+/* Ribbon body drift */
+@keyframes chrome-ribbon {
+  0%, 100% { opacity: calc(var(--base-op, 0.65) * 0.78); transform: translate3d(0, 0, 0); }
+  50% { opacity: var(--base-op, 0.65); transform: translate3d(-18px, 4px, 0); }
+}
+
+/* Visible energy flow along lines (dash offset cycles seamlessly) */
+@keyframes chrome-flow {
+  to { stroke-dashoffset: -420; }
+}
+
+@keyframes chrome-flow-rev {
+  to { stroke-dashoffset: 420; }
+}
+
+@keyframes chrome-flow-slow {
+  to { stroke-dashoffset: -520; }
+}
+
+/* Whole wave-group drift for organic life */
+@keyframes chrome-wave-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 6px, 0); }
+}
+
+@keyframes chrome-wave-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, -5px, 0); }
+}
+
+.chrome-drift-a {
+  animation: chrome-drift-a 16s ease-in-out infinite;
+}
+
+.chrome-drift-b {
+  animation: chrome-drift-b 20s ease-in-out infinite;
+}
+
+.chrome-sheen {
+  animation: chrome-sheen 12s ease-in-out infinite;
+}
+
+/* Flow lines: visible moving segments */
+.chrome-flow-line {
+  stroke-dasharray: 70 190 24 136;
+  animation: chrome-flow 16s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.chrome-flow-line-alt {
+  stroke-dasharray: 46 160 18 196;
+  animation: chrome-flow-rev 20s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.chrome-flow-line-soft {
+  stroke-dasharray: 34 220 12 254;
+  animation: chrome-flow-slow 26s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* Contour ripples: flow + gentle breathe (two animations, no conflict) */
+.chrome-ripple {
+  stroke-dasharray: 26 140 10 164;
+  animation:
+    chrome-flow-slow 24s linear infinite,
+    chrome-ripple 7s ease-in-out infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.chrome-ripple-alt {
+  stroke-dasharray: 18 160 8 194;
+  animation:
+    chrome-flow-rev 28s linear infinite,
+    chrome-ripple 9s ease-in-out infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.chrome-ribbon {
+  animation: chrome-ribbon 12s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.chrome-wave-drift {
+  animation: chrome-wave-drift 15s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.chrome-wave-drift-b {
+  animation: chrome-wave-drift-b 19s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep decorative motion calm (not frozen) for reduced-motion users */
+  .chrome-drift-a,
+  .chrome-drift-b,
+  .chrome-sheen,
+  .chrome-wave-drift,
+  .chrome-wave-drift-b {
+    animation-duration: 28s !important;
+  }
+
+  .chrome-ribbon {
+    animation-duration: 24s !important;
+  }
+
+  .chrome-flow-line {
+    animation-duration: 36s !important;
+  }
+
+  .chrome-flow-line-alt {
+    animation-duration: 42s !important;
+  }
+
+  .chrome-flow-line-soft {
+    animation-duration: 52s !important;
+  }
+
+  .chrome-ripple {
+    animation-duration: 44s, 14s !important;
+  }
+
+  .chrome-ripple-alt {
+    animation-duration: 52s, 16s !important;
+  }
+}
+
+/* ===== Smooth page transitions across the whole app ===== */
+/* Uses only opacity + transform (GPU composited) and `backwards` fill so
+   fixed-position modals inside pages never get a containing block after it ends. */
+@keyframes route-page-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.992);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.route-view {
+  animation: route-page-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transform-origin: 50% 0%;
+}
+
+/* Soft staggered reveal for the main cards/sections inside the active page */
+@keyframes route-item-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.route-view > div > div[class*="space-y-"] > *:nth-child(-n + 6) {
+  animation: route-item-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.route-view > div > div[class*="space-y-"] > *:nth-child(2) { animation-delay: 0.045s; }
+.route-view > div > div[class*="space-y-"] > *:nth-child(3) { animation-delay: 0.085s; }
+.route-view > div > div[class*="space-y-"] > *:nth-child(4) { animation-delay: 0.12s; }
+.route-view > div > div[class*="space-y-"] > *:nth-child(5) { animation-delay: 0.15s; }
+.route-view > div > div[class*="space-y-"] > *:nth-child(6) { animation-delay: 0.18s; }
+
+/* Smooth reveal when async page data finishes loading (e.g. complaint details) */
+@keyframes content-fade-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.content-fade-in {
+  animation: content-fade-in 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Full-screen entrance (login page / initial shell mount) */
+@keyframes shell-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.shell-fade-in {
+  animation: shell-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Top bar title transition on route change */
+@keyframes topbar-title-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.topbar-title-in {
+  animation: topbar-title-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Gentle skeleton breathing while a page's data is loading */
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton-breathe {
+  animation: skeleton-breathe 1.8s ease-in-out infinite;
+}
+
+/* Reduced motion: keep a smooth crossfade (no sudden jumps), just without travel */
+@media (prefers-reduced-motion: reduce) {
+  .route-view,
+  .route-view > div > div[class*="space-y-"] > *,
+  .content-fade-in,
+  .topbar-title-in {
+    animation: route-item-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+  }
+
+  .route-view > div > div[class*="space-y-"] > * {
+    animation-delay: 0s !important;
+  }
+
+  .shell-fade-in {
+    animation: shell-fade-in 0.42s ease backwards !important;
+  }
 }

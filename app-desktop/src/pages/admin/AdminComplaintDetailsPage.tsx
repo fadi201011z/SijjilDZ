@@ -35,6 +35,7 @@ export function AdminComplaintDetailsPage() {
   const rawId = complaintId ?? searchParams.get('id');
   const id = rawId ? normalizeComplaintId(rawId) : null;
   const [complaint, setComplaint] = useState<AdminComplaint | undefined>(undefined);
+  const [isLoading, setIsLoading] = useState(true);
   const autoAdvancedRef = useRef<string | null>(null);
   const previousStatusRef = useRef<AdminComplaintStatus | null>(null);
   const reportTextareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -47,8 +48,11 @@ export function AdminComplaintDetailsPage() {
 
   useEffect(() => {
     let mounted = true;
+    setIsLoading(true);
+    setComplaint(undefined);
     (async () => {
       if (!id) {
+        if (mounted) setIsLoading(false);
         return;
       }
       try {
@@ -58,6 +62,8 @@ export function AdminComplaintDetailsPage() {
       } catch {
         if (!mounted) return;
         setComplaint(undefined);
+      } finally {
+        if (mounted) setIsLoading(false);
       }
     })();
     return () => {
@@ -155,9 +161,34 @@ export function AdminComplaintDetailsPage() {
     navigate(`${routes.adminReports}/${report.id}`);
   };
 
+  if (isLoading) {
+    return (
+      <div dir="rtl" className="mx-auto w-full max-w-[1240px] content-fade-in" aria-busy="true" aria-label="جاري تحميل تفاصيل الشكوى">
+        <div className="skeleton-breathe space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-28 rounded-[10px] bg-[#DCE8F6]" />
+            <div className="h-6 w-40 rounded-[8px] bg-[#E4EEF9]" />
+          </div>
+          <div className="rounded-[18px] border border-[#D5E4F8] bg-white p-5 shadow-[0_10px_28px_rgba(7,86,173,0.05)]">
+            <div className="h-5 w-48 rounded-full bg-[#E4EEF9]" />
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="h-16 rounded-[12px] bg-[#F1F6FC]" />
+              <div className="h-16 rounded-[12px] bg-[#F1F6FC]" />
+              <div className="h-16 rounded-[12px] bg-[#F1F6FC]" />
+            </div>
+          </div>
+          <div className="grid gap-3 xl:grid-cols-[1.35fr_0.65fr]">
+            <div className="h-56 rounded-[18px] border border-[#D5E4F8] bg-white" />
+            <div className="h-56 rounded-[18px] border border-[#D5E4F8] bg-white" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!complaint) {
     return (
-      <div dir="rtl" className="mx-auto w-full max-w-[1100px]">
+      <div dir="rtl" className="mx-auto w-full max-w-[1100px] content-fade-in">
         <div className="rounded-[18px] border border-[#D5E4F8] bg-white p-8 text-center shadow-[0_8px_22px_rgba(7,86,173,0.05)]">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FDE9E9] text-[#A12B2B] ring-1 ring-[#F3CACA]">
             <AlertCircle size={26} strokeWidth={1.9} aria-hidden="true" />
@@ -185,7 +216,7 @@ export function AdminComplaintDetailsPage() {
   const reportReady = reportText.trim().length > 0;
 
   return (
-    <div dir="rtl" className="w-full min-w-0 text-[#063B80]">
+    <div dir="rtl" key={complaint.id} className="w-full min-w-0 text-[#063B80] content-fade-in">
       <div className="mx-auto w-full max-w-[1240px] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">

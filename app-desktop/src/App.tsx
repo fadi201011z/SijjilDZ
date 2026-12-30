@@ -7,7 +7,6 @@ import { RequireSystemAdmin } from './components/auth/RequireSystemAdmin';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { routes } from './constants/routes';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminComplaintDetailsPage } from './pages/admin/AdminComplaintDetailsPage';
 import { AdminUnavailablePage } from './pages/admin/AdminUnavailablePage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
@@ -35,8 +34,8 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to={routes.adminLogin} replace />} />
-      <Route path={routes.admin} element={<Navigate to={routes.adminLogin} replace />} />
+      <Route path="/" element={<Navigate to={routes.adminComplaints} replace />} />
+      <Route path={routes.admin} element={<Navigate to={routes.adminComplaints} replace />} />
       <Route
         path={routes.adminLogin}
         element={
@@ -53,14 +52,6 @@ export default function App() {
           </DesktopOnlyGuard>
         }
       >
-        <Route
-          path={routes.adminDashboard}
-          element={
-            <RequireAdminAuth>
-              <AdminDashboardPage />
-            </RequireAdminAuth>
-          }
-        />
         <Route
           path={routes.adminComplaints}
           element={
@@ -114,7 +105,7 @@ export default function App() {
       </Route>
 
       <Route path={routes.adminUnavailable} element={<AdminUnavailablePage />} />
-      <Route path="*" element={<Navigate to={routes.adminLogin} replace />} />
+      <Route path="*" element={<Navigate to={routes.adminComplaints} replace />} />
     </Routes>
   );
 }

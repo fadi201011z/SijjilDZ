@@ -554,10 +554,6 @@ export function AdminLoginPage() {
               <p className="text-[11px] font-semibold text-white/65">
                 نظام الإدارة - سجلك
               </p>
-
-              <p className="text-[10px] font-medium tracking-wider text-white/40">
-                © {new Date().getFullYear()} SAJJEL
-              </p>
             </footer>
           </section>
         </div>

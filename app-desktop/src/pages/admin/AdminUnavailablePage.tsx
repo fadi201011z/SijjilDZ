@@ -26,7 +26,7 @@ export function AdminUnavailablePage() {
 
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            to={routes.home}
+            to={routes.adminLogin}
             className="inline-flex h-11 items-center justify-center rounded-xl border border-[#D4E1F0] bg-white px-6 text-[14px] font-bold text-[#0B5CAD] transition hover:bg-[#F6FAFF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0B5CAD]/10"
           >
             العودة للرئيسية
