@@ -14,7 +14,7 @@ export function AdminLayout() {
   // Start each page at the top before its entrance animation plays
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   return (
     <div

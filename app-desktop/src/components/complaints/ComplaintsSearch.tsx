@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+﻿import { Search, X } from 'lucide-react';
 
 type Props = {
   value: string;
@@ -39,7 +39,7 @@ export function ComplaintsSearch({ value, onChange, resultCount }: Props) {
         )}
       </div>
       <span className="shrink-0 whitespace-nowrap text-[12px] font-bold text-[#6E8BAE] sm:text-[13px]">
-        {resultCount} شكوى
+        {resultCount} نتيجة
       </span>
     </div>
   );

@@ -218,48 +218,37 @@ textarea {
 }
 
 /* ===== Smooth page transitions across the whole app ===== */
-/* Uses only opacity + transform (GPU composited) and `backwards` fill so
-   fixed-position modals inside pages never get a containing block after it ends. */
+/* Opacity-only on the wrapper so fixed-position modals inside pages are never
+   trapped by a transformed ancestor during animation. */
 @keyframes route-page-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.992);
-  }
-  60% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .route-view {
-  animation: route-page-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  transform-origin: 50% 0%;
+  animation: route-page-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Soft staggered reveal for the main cards/sections inside the active page */
+/* Soft staggered reveal for the main cards/sections inside the active page.
+   Opacity-only to avoid creating transformed ancestors that could affect fixed modals. */
 @keyframes route-item-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
-.route-view > div > div[class*="space-y-"] > *:nth-child(-n + 6) {
-  animation: route-item-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.route-view div[class*="space-y-"] > *:nth-child(-n + 6) {
+  animation: route-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.route-view > div > div[class*="space-y-"] > *:nth-child(2) { animation-delay: 0.045s; }
-.route-view > div > div[class*="space-y-"] > *:nth-child(3) { animation-delay: 0.085s; }
-.route-view > div > div[class*="space-y-"] > *:nth-child(4) { animation-delay: 0.12s; }
-.route-view > div > div[class*="space-y-"] > *:nth-child(5) { animation-delay: 0.15s; }
-.route-view > div > div[class*="space-y-"] > *:nth-child(6) { animation-delay: 0.18s; }
+.route-view div[class*="space-y-"] > *:nth-child(2) { animation-delay: 0.04s; }
+.route-view div[class*="space-y-"] > *:nth-child(3) { animation-delay: 0.08s; }
+.route-view div[class*="space-y-"] > *:nth-child(4) { animation-delay: 0.12s; }
+.route-view div[class*="space-y-"] > *:nth-child(5) { animation-delay: 0.16s; }
+.route-view div[class*="space-y-"] > *:nth-child(6) { animation-delay: 0.2s; }
 
 /* Smooth reveal when async page data finishes loading (e.g. complaint details) */
 @keyframes content-fade-in {
@@ -313,20 +302,27 @@ textarea {
   animation: skeleton-breathe 1.8s ease-in-out infinite;
 }
 
-/* Reduced motion: keep a smooth crossfade (no sudden jumps), just without travel */
+/* Reduced motion: keep a smooth crossfade (no sudden jumps), no travel */
+@keyframes route-fade-only {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .route-view,
-  .route-view > div > div[class*="space-y-"] > *,
+  .route-view > *,
+  .route-view div[class*="space-y-"] > *,
   .content-fade-in,
   .topbar-title-in {
-    animation: route-item-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+    animation: route-fade-only 0.35s ease backwards !important;
+    transform: none !important;
   }
 
-  .route-view > div > div[class*="space-y-"] > * {
+  .route-view div[class*="space-y-"] > * {
     animation-delay: 0s !important;
   }
 
   .shell-fade-in {
-    animation: shell-fade-in 0.42s ease backwards !important;
+    animation: route-fade-only 0.35s ease backwards !important;
   }
 }

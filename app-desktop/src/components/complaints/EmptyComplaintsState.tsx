@@ -1,6 +1,6 @@
-export function EmptyComplaintsState() {
+﻿export function EmptyComplaintsState() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-[#C5DCF5] bg-[#F8FBFF] px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-[#C9DAEC] bg-[linear-gradient(180deg,#FBFDFF_0%,#F5F9FE_100%)] px-6 py-14 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
       <svg
         viewBox="0 0 160 140"
         xmlns="http://www.w3.org/2000/svg"
@@ -16,8 +16,8 @@ export function EmptyComplaintsState() {
         <path d="M96 92h14" stroke="#0756AD" strokeWidth="4" strokeLinecap="round" />
       </svg>
       <h3 className="mt-5 text-[18px] font-extrabold text-[#063B80]">لا توجد شكاوى حالياً</h3>
-      <p className="mt-2 max-w-[300px] text-[13px] font-medium leading-7 text-[#3973A8]">
-        ستظهر الشكاوى الجديدة هنا عند استلامها.
+      <p className="mt-2 max-w-[320px] text-[13px] font-medium leading-7 text-[#5F7FA3]">
+        ستظهر الشكاوى الجديدة هنا عند استلامها. جرّب تغيير عامل التصفية أو البحث.
       </p>
     </div>
   );

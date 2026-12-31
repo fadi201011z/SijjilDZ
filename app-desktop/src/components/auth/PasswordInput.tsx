@@ -17,9 +17,9 @@ export function PasswordInput({ value, onChange, error, disabled = false }: Prop
       <label htmlFor="admin-password" className="mb-2 block text-[13px] font-bold text-[#163B63]">
         كلمة المرور
       </label>
-      <div className="relative">
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6A86A6]">
-          <Lock size={19} strokeWidth={1.8} aria-hidden="true" />
+      <div className="group relative">
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6F8AAA] transition-colors group-focus-within:text-[#1A6FCF]">
+          <Lock size={18} strokeWidth={1.8} aria-hidden="true" />
         </span>
         <input
           id="admin-password"
@@ -34,10 +34,10 @@ export function PasswordInput({ value, onChange, error, disabled = false }: Prop
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
-          className={`h-[52px] w-full rounded-xl border bg-white pr-11 pl-12 text-left text-[15px] text-[#0F2748] outline-none transition placeholder:text-[#9AA9BC] disabled:cursor-not-allowed disabled:bg-[#F7FAFD] disabled:text-[#7C8DA2] ${
+          className={`h-[52px] w-full rounded-[14px] border bg-[#FBFDFF] pr-11 pl-12 text-left text-[15px] text-[#0F2748] shadow-[inset_0_1px_2px_rgba(15,39,72,0.03)] outline-none transition-all duration-200 placeholder:text-[#9AA9BC] disabled:cursor-not-allowed disabled:bg-[#F7FAFD] disabled:text-[#7C8DA2] ${
             error
-              ? 'border-[#E3B8B8] focus:border-[#D46A6A] focus:ring-4 focus:ring-[#D46A6A]/10'
-              : 'border-[#D4E1F0] hover:border-[#9FBCD9] focus:border-[#0B5CAD] focus:ring-4 focus:ring-[#0B5CAD]/10'
+              ? 'border-[#E7C2C2] bg-[#FFF9F9] focus:border-[#D46A6A] focus:ring-4 focus:ring-[#D46A6A]/10'
+              : 'border-[#D4E2F1] hover:border-[#AFCBE8] hover:bg-white focus:border-[#1A7AF2] focus:bg-white focus:ring-4 focus:ring-[#1A7AF2]/10'
           }`}
         />
         <button
@@ -46,7 +46,7 @@ export function PasswordInput({ value, onChange, error, disabled = false }: Prop
           aria-label={visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
           aria-pressed={visible}
           disabled={disabled}
-          className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#70859D] transition hover:bg-[#F2F7FC] hover:text-[#0B5CAD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAD]/30 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[10px] text-[#70859D] transition hover:bg-[#F0F6FF] hover:text-[#1A6FCF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A7AF2]/30 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {visible ? <EyeOff size={18} strokeWidth={1.8} /> : <Eye size={18} strokeWidth={1.8} />}
         </button>

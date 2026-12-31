@@ -44,7 +44,7 @@ import type {
   QrEmployee,
 } from '../../types/qrAccess';
 import { formatDateTime } from '../../utils/complaints';
-import { buildQrSvg } from '../../utils/qrCodeGenerator';
+import QRCode from 'qrcode';
 
 type ConfirmState = {
   title: string;
@@ -127,39 +127,68 @@ export function AdminSettingsPage() {
     }
   };
 
-  const handleDownloadQr = (qr: QrAccessCode) => {
-    const svg = buildQrSvg(qr.code, {
-      label: qr.label,
-      department: qr.department,
+  const buildQrDataUrl = async (qr: QrAccessCode): Promise<string> => {
+    return QRCode.toDataURL(qr.code, {
+      errorCorrectionLevel: 'M',
+      margin: 2,
+      width: 1024,
+      color: { dark: '#0B2447', light: '#FFFFFF' },
     });
-    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `sajjalek-qr-${qr.code}.svg`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(`تم تحميل رمز QR ${qr.code} بصيغة SVG.`);
   };
 
-  const handlePrintQr = (qr: QrAccessCode) => {
-    const svg = buildQrSvg(qr.code, {
-      label: qr.label,
-      department: qr.department,
-    });
-    const printWindow = window.open('', '_blank', 'width=760,height=620');
-    if (!printWindow) {
-      showToast('يُرجى السماح بالنوافذ المنبثقة لطباعة رمز QR.');
-      return;
+  const handleDownloadQr = async (qr: QrAccessCode) => {
+    try {
+      const dataUrl = await buildQrDataUrl(qr);
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = `sajjalek-qr-${qr.code}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast(`تم تحميل رمز QR ${qr.code} بنجاح.`);
+    } catch {
+      showToast('تعذر تحميل رمز QR، حاول مرة أخرى.');
     }
-    printWindow.document.write(`<!doctype html><html dir="rtl"><head><meta charset="utf-8" /><title>رمز QR ${qr.code}</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff;font-family:Tajawal,Arial,sans-serif}@media print{body{min-height:auto}}</style></head><body>${svg}</body></html>`);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.setTimeout(() => {
-      printWindow.print();
-    }, 250);
+  };
+
+  const handlePrintQr = async (qr: QrAccessCode) => {
+    try {
+      const dataUrl = await buildQrDataUrl(qr);
+      const printWindow = window.open('', '_blank', 'width=700,height=700');
+      if (!printWindow) {
+        showToast('يرجى السماح بالنوافذ المنبثقة لطباعة رمز QR.');
+        return;
+      }
+      const safeCode = qr.code.replace(/[<>&"']/g, '');
+      printWindow.document.write(`<!doctype html>
+<html dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>رمز QR ${safeCode}</title>
+  <style>
+    @page { size: auto; margin: 10mm; }
+    html, body { height: 100%; }
+    body { margin: 0; display: flex; align-items: center; justify-content: center; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    img { width: 72mm; height: 72mm; max-width: 90vw; max-height: 90vh; object-fit: contain; display: block; }
+  </style>
+</head>
+<body>
+  <img src="${dataUrl}" alt="رمز QR ${safeCode}" />
+  <script>
+    (function () {
+      var img = document.querySelector('img');
+      function doPrint() { setTimeout(function () { window.focus(); window.print(); }, 120); }
+      if (!img) return;
+      if (img.complete) { doPrint(); } else { img.onload = doPrint; img.onerror = doPrint; }
+      window.onafterprint = function () { window.close(); };
+    })();
+  </script>
+</body>
+</html>`);
+      printWindow.document.close();
+    } catch {
+      showToast('تعذر تجهيز رمز QR للطباعة، حاول مرة أخرى.');
+    }
   };
 
   const openNewQr = () => {
